@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="My Little School — Licensed daycare, preschool & childcare services in Phoenix, Arizona. Serving families since 2012 with infant care, toddler programs, preschool, after-school care & summer programs.">
+<meta name="keywords" content="daycare in Phoenix, preschool in Phoenix, childcare services Phoenix, infant care Phoenix, after school care Phoenix">
+<title>My Little School | Daycare & Preschool in Phoenix, AZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EE;
+    --warm-white: #FFFAF4;
+    --sun: #F5A623;
+    --sun-light: #FDE8C2;
+    --sun-dark: #D4841A;
+    --sage: #6B9E7A;
+    --sage-light: #EAF3ED;
+    --sky: #5B9EC9;
+    --sky-light: #E5F2FA;
+    --clay: #C7705A;
+    --clay-light: #FAEDE9;
+    --ink: #2C2416;
+    --ink-mid: #5C5040;
+    --ink-light: #9C8E7E;
+    --border: #E8DDD0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', serif; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--sun);
+    border-radius: 50% 50% 50% 20%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-mid);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--clay); }
+  .nav-cta {
+    background: var(--clay);
+    color: white !important;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--sun-dark) !important; color: white !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 70px;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(245,166,35,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(107,158,122,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-content {
+    padding: 80px 6% 80px 8%;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--sun-light);
+    color: var(--sun-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+  }
+  .hero-badge span { font-size: 1rem; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--clay);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(199,112,90,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--sun-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(199,112,90,0.4);
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--ink);
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--border);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--clay); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--ink);
+    display: block;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--ink-light); font-weight: 500; }
+
+  .hero-visual {
+    position: relative; height: 100vh;
+    background: linear-gradient(135deg, #F7E9D9 0%, #FCECD6 100%);
+    overflow: hidden;
+    animation: fadeIn 1s ease both 0.3s;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+    color: var(--ink-light);
+    font-size: 0.9rem;
+  }
+  .hero-img-placeholder .big-emoji { font-size: 5rem; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.1)); }
+  .hero-photo-note {
+    background: white;
+    padding: 16px 22px;
+    border-radius: 16px;
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    max-width: 280px;
+    text-align: center;
+    line-height: 1.5;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .hero-photo-note strong { display: block; margin-bottom: 4px; color: var(--ink); }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .shape-1 { width: 180px; height: 180px; background: var(--sun-light); top: 10%; right: 8%; animation: float 6s ease-in-out infinite; }
+  .shape-2 { width: 100px; height: 100px; background: var(--sage-light); bottom: 20%; left: 5%; animation: float 8s ease-in-out infinite 1s; border-radius: 50% 50% 30% 70%/60% 40% 60% 40%; }
+  .shape-3 { width: 60px; height: 60px; background: var(--sky-light); top: 55%; right: 15%; animation: float 5s ease-in-out infinite 0.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--ink);
+    color: white;
+    padding: 18px 8%;
+    display: flex; justify-content: center; align-items: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; font-weight: 500;
+  }
+  .trust-item .icon { font-size: 1.2rem; }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 96px 8%; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 2px;
+    background: var(--clay);
+  }
+  .section-title {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    max-width: 620px;
+  }
+
+  /* ─── SAFETY SECTION ─── */
+  .safety { background: var(--sage-light); }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 56px;
+  }
+  .safety-cards { display: flex; flex-direction: column; gap: 18px; }
+  .safety-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 30px;
+    display: flex; gap: 20px; align-items: flex-start;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .safety-card:hover { transform: translateY(-3px); }
+  .safety-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .safety-icon.green { background: var(--sage-light); }
+  .safety-icon.yellow { background: var(--sun-light); }
+  .safety-icon.blue { background: var(--sky-light); }
+  .safety-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  .safety-card p { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.65; }
+  .safety-callout {
+    background: var(--ink);
+    color: white;
+    border-radius: 28px;
+    padding: 48px 44px;
+  }
+  .safety-callout h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+  .safety-callout h3 em { color: var(--sun); font-style: normal; }
+  .safety-callout p { font-size: 0.95rem; line-height: 1.75; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+  .license-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--warm-white); }
+  .services-intro { max-width: 640px; margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .service-card.orange::before { background: var(--sun); }
+  .service-card.green::before { background: var(--sage); }
+  .service-card.blue::before { background: var(--sky); }
+  .service-card.clay::before { background: var(--clay); }
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .service-emoji { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+  .service-age {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+  }
+  .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+  .service-card p { font-size: 0.92rem; color: var(--ink-mid); line-height: 1.7; margin-bottom: 18px; }
+  .service-perks {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .service-perks li {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-perks li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--sage);
+    font-size: 0.8rem;
+  }
+
+  /* Summer program banner */
+  .summer-banner {
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--sun) 0%, var(--clay) 100%);
+    color: white;
+    border-radius: 24px;
+    padding: 36px 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .summer-banner .left h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .summer-banner .left p { font-size: 0.92rem; opacity: 0.9; max-width: 480px; line-height: 1.65; }
+  .btn-white {
+    background: white;
+    color: var(--clay);
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* ─── WHY CHOOSE US ─── */
+  .why { background: var(--cream); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 56px;
+  }
+  .why-text .section-title { margin-bottom: 28px; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .why-item {
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .why-bullet {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .why-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .why-item p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.6; }
+  .why-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .lbl { font-size: 0.82rem; color: var(--ink-mid); font-weight: 500; }
+  .stat-card:first-child { grid-column: span 2; background: var(--clay); color: white; }
+  .stat-card:first-child .num { color: white; font-size: 3rem; }
+  .stat-card:first-child .lbl { color: rgba(255,255,255,0.8); }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--warm-white); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 56px;
+  }
+  .about-img-area {
+    background: linear-gradient(135deg, var(--sky-light) 0%, var(--sage-light) 100%);
+    border-radius: 32px;
+    padding: 48px;
+    text-align: center;
+    font-size: 4rem;
+  }
+  .about-img-area .note {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    margin-top: 12px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .about-content p {
+    font-size: 0.97rem;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-content p strong { color: var(--ink); }
+  .mission-box {
+    background: var(--sun-light);
+    border-left: 4px solid var(--sun);
+    padding: 20px 24px;
+    border-radius: 0 16px 16px 0;
+    margin-top: 28px;
+  }
+  .mission-box p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--sage-light); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .testimonial-card {
+    background: white;
+    border-radius: 24px;
+    padding: 34px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); }
+  .stars { color: var(--sun); font-size: 1rem; margin-bottom: 18px; letter-spacing: 2px; }
+  .quote-text {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    flex: 1;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .reviewer {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    font-family: 'Fraunces', serif;
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+  .reviewer-meta { font-size: 0.8rem; color: var(--ink-light); }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--cream); }
+  .gallery-note {
+    background: white;
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+    padding: 44px;
+    margin-top: 48px;
+    text-align: center;
+  }
+  .gallery-note .big { font-size: 2.5rem; margin-bottom: 16px; }
+  .gallery-note h3 { font-size: 1.2rem; margin-bottom: 12px; }
+  .gallery-note p { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.7; max-width: 600px; margin: 0 auto 24px; }
+  .gallery-placeholder {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .gallery-item {
+    border-radius: 16px;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+  }
+  .gallery-item span { font-size: 0.7rem; display: block; margin-top: 4px; opacity: 0.85; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 100px 8%;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(245,166,35,0.12) 0%, transparent 70%);
+  }
+  .cta-section .section-tag { color: var(--sun); justify-content: center; }
+  .cta-section .section-tag::before { background: var(--sun); }
+  .cta-section h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    max-width: 700px; margin: 0 auto 20px;
+    position: relative;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--sun); }
+  .cta-section p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px; margin: 0 auto 48px;
+    line-height: 1.75;
+    position: relative;
+  }
+  .cta-buttons {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-cta-primary {
+    background: var(--sun);
+    color: var(--ink);
+    padding: 17px 38px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 28px rgba(245,166,35,0.45);
+  }
+  .btn-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(245,166,35,0.55); }
+  .btn-cta-outline {
+    background: transparent;
+    color: white;
+    padding: 17px 38px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-cta-outline:hover { border-color: white; transform: translateY(-3px); }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--warm-white); }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 72px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .contact-info h3 { font-size: 1.3rem; margin-bottom: 28px; }
+  .contact-detail {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .contact-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-light); margin-bottom: 4px; }
+  .contact-detail p, .contact-detail a {
+    font-size: 0.97rem; font-weight: 500; color: var(--ink);
+    text-decoration: none; line-height: 1.5;
+  }
+  .contact-detail a:hover { color: var(--clay); }
+  .hours-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-top: 8px;
+  }
+  .hours-grid span { font-size: 0.85rem; color: var(--ink-mid); }
+  .contact-form {
+    background: white;
+    border-radius: 28px;
+    padding: 44px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+  .contact-form h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .contact-form .form-sub { font-size: 0.9rem; color: var(--ink-mid); margin-bottom: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--clay); background: white; }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--clay);
+    color: white;
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-submit:hover { background: var(--sun-dark); transform: translateY(-2px); }
+  .form-disclaimer { font-size: 0.78rem; color: var(--ink-light); text-align: center; margin-top: 12px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: white;
+    padding: 60px 8% 32px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 56px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .logo { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 300px; }
+  .footer-col h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 16px; font-family: 'DM Sans', sans-serif; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { text-decoration: none; font-size: 0.9rem; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--sun); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: rgba(255,255,255,0.4);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: white; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { height: 320px; }
+    .safety-grid, .why-grid, .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .why-visual { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 5%; }
+    .nav-links { display: none; }
+    section { padding: 64px 5%; }
+    .trust-bar { gap: 20px; }
+    .gallery-placeholder { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">🌱</div>
+    My Little School
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+16025550123" class="nav-cta">📞 Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span>🌟</span> Licensed Childcare Provider · Phoenix, AZ</div>
+    <h1>Where <em>Little Ones</em> Learn, Grow & Thrive</h1>
+    <p class="hero-sub">My Little School has been a trusted daycare and preschool in Phoenix since 2012. We give parents peace of mind and children the nurturing, joyful start they deserve.</p>
+    <div class="hero-btns">
+      <a href="tel:+16025550123" class="btn-primary">📞 Call Us Today</a>
+      <a href="#contact" class="btn-secondary">📅 Book a Tour</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Years Serving Phoenix Families</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Programs Offered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Licensed &amp; Certified</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="hero-img-placeholder">
+      <div class="big-emoji">🧒🎨📚</div>
+      <div class="hero-photo-note">
+        <strong>📸 Photo Placement</strong>
+        Suggested: A warm, bright photo of happy children engaged in learning activities — painting, reading, or playing in a safe, colorful classroom.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">✅</span> State-Licensed Childcare</div>
+  <div class="trust-item"><span class="icon">🛡️</span> Safety-First Environment</div>
+  <div class="trust-item"><span class="icon">👩‍🏫</span> Experienced, Caring Staff</div>
+  <div class="trust-item"><span class="icon">📍</span> Proudly Serving Phoenix, AZ</div>
+  <div class="trust-item"><span class="icon">💛</span> Family-Centered Approach</div>
+</div>
+
+<!-- TRUST & SAFETY -->
+<section class="safety" id="safety">
+  <div class="section-tag">Your Peace of Mind</div>
+  <h2 class="section-title">We Take Safety as Seriously as You Do</h2>
+  <p class="section-sub">Every parent deserves to feel fully confident in their child's care. At My Little School, we've built a childcare center in Phoenix where safety, love, and learning go hand in hand.</p>
+  <div class="safety-grid">
+    <div class="safety-cards">
+      <div class="safety-card">
+        <div class="safety-icon green">🏛️</div>
+        <div>
+          <h3>State-Licensed &amp; Inspected</h3>
+          <p>My Little School is a fully licensed childcare provider in Arizona, meeting and exceeding all state health, safety, and staffing requirements. We undergo regular inspections so you never have to wonder about compliance.</p>
+        </div>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon yellow">👩‍🏫</div>
+        <div>
+          <h3>Trained, Background-Checked Staff</h3>
+          <p>Every member of our team is thoroughly background-checked, CPR certified, and trained in early childhood development. Our low child-to-teacher ratios mean your little one always receives attentive, individualized care.</p>
+        </div>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon blue">🔒</div>
+        <div>
+          <h3>Secure, Child-Safe Facility</h3>
+          <p>Our Phoenix facility features secure entry systems, child-proof environments, and age-appropriate equipment. Every corner of our center is designed with small children in mind — clean, safe, and welcoming.</p>
+        </div>
+      </div>
+    </div>
+    <div class="safety-callout">
+      <h3>"Your child's safety is not a policy — it's our <em>promise</em>."</h3>
+      <p>Since opening our doors in 2012, we've made it our mission to give Phoenix families a childcare center they can truly trust. We communicate openly with parents, maintain clean and secure facilities, and hold ourselves to the highest standards every single day.</p>
+      <div class="license-badge">✅ Arizona Licensed Childcare Provider</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-intro">
+    <div class="section-tag">Our Programs</div>
+    <h2 class="section-title">Childcare Services Designed for Every Stage</h2>
+    <p class="section-sub">From your newborn's first days away from home to your school-aged child's afternoon adventures — we offer the right program at every step of your child's journey.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card orange">
+      <span class="service-emoji">👶</span>
+      <div class="service-age">Ages 6 weeks – 12 months</div>
+      <h3>Infant Care</h3>
+      <p>We understand how hard it is to leave your baby in someone else's care. Our infant program creates a warm, home-like environment where your newborn receives consistent, one-on-one attention from dedicated caregivers who follow your baby's individual routine.</p>
+      <ul class="service-perks">
+        <li>Very low infant-to-caregiver ratio</li>
+        <li>Daily written updates for parents</li>
+        <li>Sensory-rich, stimulating activities</li>
+        <li>Safe sleep practices followed</li>
+      </ul>
+    </div>
+
+    <div class="service-card green">
+      <span class="service-emoji">🧩</span>
+      <div class="service-age">Ages 1 – 3 years</div>
+      <h3>Toddler Program</h3>
+      <p>Toddlers are curious, energetic, and learning something new every minute. Our toddler program channels that energy with structured play, language-building activities, and gentle social skills development — all in a safe, encouraging setting.</p>
+      <ul class="service-perks">
+        <li>Language &amp; communication activities</li>
+        <li>Creative play and sensory exploration</li>
+        <li>Introduction to group learning</li>
+        <li>Potty training support</li>
+      </ul>
+    </div>
+
+    <div class="service-card blue">
+      <span class="service-emoji">🎓</span>
+      <div class="service-age">Ages 3 – 5 years</div>
+      <h3>Preschool Program</h3>
+      <p>Our preschool program in Phoenix prepares children for kindergarten while making learning genuinely fun. Through play-based learning, early literacy, numbers, science exploration, and creative arts, children build the confidence and skills they need for a successful start in school.</p>
+      <ul class="service-perks">
+        <li>Kindergarten-readiness curriculum</li>
+        <li>Early literacy and numeracy</li>
+        <li>STEM-inspired exploration activities</li>
+        <li>Social-emotional learning built in</li>
+      </ul>
+    </div>
+
+    <div class="service-card clay">
+      <span class="service-emoji">🏫</span>
+      <div class="service-age">Ages 5 – 12 years</div>
+      <h3>After-School Care</h3>
+      <p>The school day ends, but the learning doesn't have to. Our after-school program provides Phoenix families with a safe, supervised, and engaging environment for school-aged children. We offer homework help, enrichment activities, and plenty of time to unwind after a busy school day.</p>
+      <ul class="service-perks">
+        <li>Dedicated homework help time</li>
+        <li>Arts, crafts, and enrichment</li>
+        <li>Healthy snacks provided</li>
+        <li>Flexible pickup times</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="summer-banner">
+    <div class="left">
+      <h3>☀️ Summer Programs Are Here!</h3>
+      <p>Keep your child engaged, active, and learning all summer long. Our Summer Program for ages 3–12 includes themed weekly activities, outdoor play, field trips, arts &amp; crafts, and so much more. Spots fill up fast — enroll early!</p>
+    </div>
+    <a href="#contact" class="btn-white">Reserve a Spot →</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="section-tag">Why Families Choose Us</div>
+      <h2 class="section-title">More Than Daycare — A Place Your Child Loves</h2>
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-bullet" style="background:var(--clay-light)">🛡️</div>
+          <div>
+            <h4>A Genuinely Safe Environment</h4>
+            <p>Secured entry, certified staff, spotless facilities, and strict safety protocols — because your child's wellbeing is non-negotiable. We maintain Arizona licensing standards every day, not just on inspection days.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-bullet" style="background:var(--sun-light)">💛</div>
+          <div>
+            <h4>Teachers Who Truly Care</h4>
+            <p>Our educators aren't just staff — they're invested in your child's happiness and growth. Many of our teachers have been with us for years, building real bonds with the families we serve across Phoenix.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-bullet" style="background:var(--sage-light)">📚</div>
+          <div>
+            <h4>Learning-Focused Curriculum</h4>
+            <p>Play is how children learn best. Our curriculum is thoughtfully designed to build cognitive, social, and emotional skills through age-appropriate activities that keep children curious and engaged.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-bullet" style="background:var(--sky-light)">📲</div>
+          <div>
+            <h4>Open Communication with Parents</h4>
+            <p>You should never have to wonder how your child is doing. We keep parents in the loop with daily updates, open-door policies, and a team that welcomes your questions and feedback — always.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="stat-card">
+        <span class="num">12+</span>
+        <span class="lbl">Years Trusted by Phoenix Families</span>
+      </div>
+      <div class="stat-card">
+        <span class="num" style="color:var(--sage)">5</span>
+        <span class="lbl">Age-Specific Programs</span>
+      </div>
+      <div class="stat-card">
+        <span class="num" style="color:var(--sky)">100%</span>
+        <span class="lbl">Licensed &amp; Compliant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">Our Story</div>
+  <h2 class="section-title">Built on Love, Trust &amp; 12 Years of Experience</h2>
+  <div class="about-inner">
+    <div class="about-img-area">
+      🏡🌿📖
+      <div class="note">📸 Suggested photo: Warm image of your school's exterior or a teacher reading with children in a cozy classroom setting.</div>
+    </div>
+    <div class="about-content">
+      <p>My Little School was founded in Phoenix, Arizona in <strong>2012</strong> with one simple belief: every child deserves a safe, nurturing place where they feel loved, seen, and excited to learn. What started as a small, family-inspired childcare center has grown into one of Phoenix's most trusted names in early childhood education.</p>
+      <p>Over the past <strong>12+ years</strong>, we've had the privilege of welcoming hundreds of Phoenix families through our doors. We've watched infants take their first steps, seen toddlers discover the joy of painting, and cheered on preschoolers as they mastered their first words. These are the moments that fuel everything we do.</p>
+      <p>We are a <strong>fully licensed childcare provider</strong> in Arizona, and we take that responsibility to heart. Our team of dedicated, experienced educators and caregivers is carefully selected for their passion for children, their professional qualifications, and their warmth. We invest in ongoing training so that our staff is always bringing the best possible care to your family.</p>
+      <p>At My Little School, we don't just watch your children — we partner with you in raising them. We believe that the relationship between families and caregivers should be built on openness, trust, and mutual respect.</p>
+      <div class="mission-box">
+        <p>"Our mission is to provide every child with a warm, stimulating, and safe environment where they can develop the skills, confidence, and joy that will carry them through life."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Parent Reviews</div>
+  <h2 class="section-title">Hear From the Families We Serve</h2>
+  <p class="section-sub">Nothing means more to us than the trust of the families who choose My Little School. Here's what some of our Phoenix parents have shared.</p>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote-text">"Choosing a daycare for my daughter was one of the most stressful decisions I've ever made. From the moment I toured My Little School, I felt at ease. The teachers are warm, attentive, and genuinely invested in every child. My daughter cries when it's time to go home — and that tells me everything I need to know."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: var(--clay)">M</div>
+        <div>
+          <div class="reviewer-name">Maria G.</div>
+          <div class="reviewer-meta">Parent of a 3-year-old · Phoenix, AZ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote-text">"My son has been at My Little School since he was 8 months old and is now in their preschool program. The consistency and care from the staff is incredible. They truly know him — his personality, what makes him laugh, what he struggles with. We feel like we're part of a community, not just customers. I recommend them to every parent I meet."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: var(--sage)">D</div>
+        <div>
+          <div class="reviewer-name">David &amp; Priya T.</div>
+          <div class="reviewer-meta">Parents of a 4-year-old · Phoenix, AZ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote-text">"As a working mom, I needed a place I could trust completely. My Little School gives me that peace of mind every single day. The daily updates, the open communication, and the obvious love the staff have for the children — it makes dropping my kids off feel okay, even on the hard days. I can go to work knowing they're safe and happy."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: var(--sky)">A</div>
+        <div>
+          <div class="reviewer-name">Ashley R.</div>
+          <div class="reviewer-meta">Parent of two · Phoenix, AZ</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-tag">Our Space</div>
+  <h2 class="section-title">A Peek Inside My Little School</h2>
+  <p class="section-sub">We believe your child's environment shapes their experience. Our Phoenix center is bright, clean, safe, and filled with wonder.</p>
+  <div class="gallery-note">
+    <div class="big">📸</div>
+    <h3>Photos Coming Soon</h3>
+    <p>We recommend filling this gallery with real, high-quality photos of your school. Below are the types of images that build the most trust and connection with prospective parents.</p>
+    <div class="gallery-placeholder">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#F5A623,#D4841A)">🎨<span>Art &amp; Crafts</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#6B9E7A,#4A7A58)">📚<span>Story Time</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#5B9EC9,#3A7DA8)">🧩<span>Play &amp; Learn</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#C7705A,#A85040)">🌿<span>Outdoor Play</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#9B8EC4,#7A6DAA)">🍎<span>Snack Time</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E8A87C,#C77B45)">🏫<span>Our Classrooms</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="section-tag">Take the Next Step</div>
+  <h2>Your Child's <em>Best Start</em> Is Right Here in Phoenix</h2>
+  <p>Tour our facility, meet our team, and see for yourself why hundreds of Phoenix families have trusted My Little School since 2012. We'd love to welcome your family.</p>
+  <div class="cta-buttons">
+    <a href="tel:+16025550123" class="btn-cta-primary">📞 Call Now to Enroll</a>
+    <a href="#contact" class="btn-cta-outline">📅 Schedule a Free Tour</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-title">We'd Love to Meet Your Family</h2>
+  <p class="section-sub">Have questions about enrollment, our programs, or want to schedule a tour of our Phoenix childcare center? Reach out — we're always happy to talk.</p>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="contact-detail">
+        <div class="contact-icon" style="background:var(--clay-light)">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:+16025550123">(602) 555-0123</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon" style="background:var(--sun-light)">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>Phoenix, Arizona<br><span style="font-size:0.85rem;color:var(--ink-light)">(Exact address provided upon inquiry)</span></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon" style="background:var(--sage-light)">📧</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:hello@mylittleschool.com">hello@mylittleschool.com</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon" style="background:var(--sky-light)">🕐</div>
+        <div>
+          <h4>Hours of Operation</h4>
+          <div class="hours-grid">
+            <span>Monday – Friday</span><span><strong>6:30 AM – 6:00 PM</strong></span>
+            <span>Saturday</span><span>Closed</span>
+            <span>Sunday</span><span>Closed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Schedule a Free Tour</h3>
+      <p class="form-sub">Fill out the form below and we'll get back to you within one business day.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent / Guardian Name *</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="(602) 000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Child's Age</label>
+          <select>
+            <option value="">Select age</option>
+            <option>6 weeks – 12 months (Infant)</option>
+            <option>1 – 3 years (Toddler)</option>
+            <option>3 – 5 years (Preschool)</option>
+            <option>5 – 12 years (After-School)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Program Interested In</label>
+          <select>
+            <option value="">Select program</option>
+            <option>Infant Care</option>
+            <option>Toddler Program</option>
+            <option>Preschool</option>
+            <option>After-School Care</option>
+            <option>Summer Program</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea placeholder="Any questions or details you'd like to share..."></textarea>
+      </div>
+      <button class="btn-submit">Send My Inquiry →</button>
+      <p class="form-disclaimer">We respect your privacy. Your information will never be shared with third parties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌱 My Little School</div>
+      <p>A trusted, licensed daycare and preschool in Phoenix, Arizona — nurturing children and supporting families since 2012. Infant care, toddler programs, preschool, after-school care &amp; summer programs.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#services">Infant Care</a></li>
+        <li><a href="#services">Toddler Program</a></li>
+        <li><a href="#services">Preschool</a></li>
+        <li><a href="#services">After-School Care</a></li>
+        <li><a href="#services">Summer Program</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+16025550123">(602) 555-0123</a></li>
+        <li><a href="mailto:hello@mylittleschool.com">hello@mylittleschool.com</a></li>
+        <li><a href="#contact">Schedule a Tour</a></li>
+        <li><a href="#about">Our Story</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 My Little School · Phoenix, AZ · Licensed Childcare Provider</span>
+    <span>Daycare in Phoenix | Preschool in Phoenix | Childcare Services Phoenix</span>
+  </div>
+</footer>
+
+</body>
+</html>
